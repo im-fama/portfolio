@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fatima Irfan</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --cream: #f9f7f4;
+        --ink: #1a1814;
+        --ink-mid: #6b6760;
+        --ink-light: #b8b5b0;
+        --accent: #2d5a3d;
+        --accent-bg: #eaf0ec;
+        --border: rgba(26, 24, 20, 0.1);
+        --sans: "DM Sans", sans-serif;
+        --serif: "DM Serif Display", serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--sans);
+        background: var(--cream);
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(249, 247, 244, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 5vw;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-logo {
+        font-family: var(--serif);
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 13px;
+        color: var(--ink-mid);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      /* HERO */
+      .hero {
+        padding: 140px 5vw 90px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-bg);
+        padding: 4px 11px;
+        border-radius: 20px;
+        margin-bottom: 28px;
+        width: fit-content;
+      }
+      .hero-badge::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      h1 {
+        font-family: var(--serif);
+        font-size: clamp(44px, 7vw, 80px);
+        line-height: 1.05;
+        letter-spacing: -0.5px;
+        margin-bottom: 20px;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--ink-mid);
+      }
+      .hero-sub {
+        color: var(--ink-mid);
+        font-weight: 300;
+        font-size: 15px;
+        max-width: 460px;
+        line-height: 1.75;
+        margin-bottom: 36px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn-dark {
+        background: var(--ink);
+        color: var(--cream);
+        padding: 10px 22px;
+        border-radius: 40px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .btn-dark:hover {
+        background: var(--accent);
+      }
+      .btn-outline {
+        color: var(--ink-mid);
+        padding: 10px 22px;
+        border-radius: 40px;
+        font-size: 13px;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+      }
+      .btn-outline:hover {
+        color: var(--ink);
+        border-color: rgba(26, 24, 20, 0.3);
+      }
+
+      /* WORK */
+      .work {
+        padding: 72px 5vw;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-label {
+        font-size: 11px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ink-light);
+        margin-bottom: 36px;
+      }
+      .project-block {
+        margin-bottom: 60px;
+      }
+      .project-block:last-child {
+        margin-bottom: 0;
+      }
+
+      .screens-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .screen-wrap {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #fff;
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .screen-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .project-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .project-meta-left h2 {
+        font-family: var(--serif);
+        font-size: clamp(20px, 2.5vw, 26px);
+        letter-spacing: -0.3px;
+        margin-bottom: 8px;
+      }
+      .project-meta-left p {
+        color: var(--ink-mid);
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 1.7;
+        max-width: 520px;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .tag {
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: var(--accent-bg);
+        color: var(--accent);
+      }
+
+      /* ABOUT */
+      .about {
+        padding: 72px 5vw;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 64px;
+      }
+      .about-left h2 {
+        font-family: var(--serif);
+        font-size: clamp(24px, 3vw, 36px);
+        letter-spacing: -0.3px;
+        line-height: 1.2;
+      }
+      .about-right p {
+        color: var(--ink-mid);
+        font-weight: 300;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 14px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 6px;
+      }
+      .chip {
+        font-size: 12px;
+        padding: 4px 11px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        color: var(--ink-mid);
+      }
+
+      /* CONTACT */
+      .contact {
+        padding: 80px 5vw;
+        text-align: center;
+      }
+      .contact h2 {
+        font-family: var(--serif);
+        font-size: clamp(30px, 5vw, 56px);
+        letter-spacing: -0.5px;
+        line-height: 1.1;
+        margin-bottom: 14px;
+      }
+      .contact h2 em {
+        font-style: italic;
+        color: var(--ink-mid);
+      }
+      .contact p {
+        color: var(--ink-mid);
+        font-size: 14px;
+        font-weight: 300;
+        margin-bottom: 32px;
+      }
+      .contact-links {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 20px 5vw;
+        display: flex;
+        justify-content: space-between;
+      }
+      footer p {
+        font-size: 12px;
+        color: var(--ink-light);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero-badge {
+        animation: fadeUp 0.5s ease both;
+      }
+      h1 {
+        animation: fadeUp 0.6s 0.08s ease both;
+      }
+      .hero-sub {
+        animation: fadeUp 0.6s 0.16s ease both;
+      }
+      .hero-actions {
+        animation: fadeUp 0.6s 0.24s ease both;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <span class="nav-logo">Fatima Irfan</span>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">Open to work/internship</div>
+      <h1>Fatima<br /><em>Irfan</em></h1>
+      <p class="hero-sub">
+        Computer Science student at IBA Karachi, passionate about designing and
+        building digital products. I focus on UI/UX and frontend, creating
+        wireframes, prototypes, and intuitive user experiences through my
+        projects.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-dark">See my work</a>
+        <a href="#contact" class="btn-outline">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work">
+      <p class="section-label">Work</p>
+
+      <div class="project-block">
+        <div class="screens-row">
+          <div class="screen-wrap">
+            <img src="HomePage.png" alt="PotYourProgress welcome screen" />
+          </div>
+          <div class="screen-wrap">
+            <img src="LogIn.png" alt="PotYourProgress login screen" />
+          </div>
+          <div class="screen-wrap">
+            <img
+              src="AddPlant.png"
+              alt="PotYourProgress dashboard with popup"
+            />
+          </div>
+        </div>
+        <div class="project-meta">
+          <div class="project-meta-left">
+            <h2>PotYourProgress</h2>
+            <p>
+              A gamified habit-tracking web app where plants grow as you
+              complete daily habits. I designed the full UI — from the welcome
+              screen and onboarding flow to the habit dashboard — using pixel
+              art aesthetics to make the experience feel playful and rewarding.
+            </p>
+            <div class="project-tags">
+              <span class="tag">UI/UX Design</span>
+              <span class="tag">Figma</span>
+              <span class="tag">React.js</span>
+              <span class="tag">Flask</span>
+              <span class="tag">Supabase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="about-left">
+        <p class="section-label">About</p>
+        <h2>Designer who can also build what she designs</h2>
+      </div>
+      <div class="about-right">
+        <p>
+          I'm a third-year CS student at IBA Karachi with a 3.61 CGPA. I sit at
+          the intersection of design and engineering — I use Figma to think
+          visually, then bring those designs to life in React and Python.
+        </p>
+        <p>
+          I'm actively working on more projects and building out this portfolio.
+          Right now I'm looking for a UI/UX internship where I can learn fast
+          and contribute real work.
+        </p>
+        <div class="chips">
+          <span class="chip">Figma</span>
+          <span class="chip">Wireframing</span>
+          <span class="chip">Prototyping</span>
+          <span class="chip">React</span>
+          <span class="chip">Python</span>
+          <span class="chip">User Research</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2>Let's<br /><em>connect</em></h2>
+      <p>Based in Karachi. Open to internships, remote or in-person.</p>
+      <div class="contact-links">
+        <a href="mailto:fatiii.irfan@gmail.com" class="btn-dark"
+          >fatiii.irfan@gmail.com</a
+        >
+        <a
+          href="https://www.linkedin.com/in/fatima-irfan-bb2034353/"
+          class="btn-outline"
+          >LinkedIn</a
+        >
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Fatima Irfan</p>
+      <p>IBA Karachi — CS Student</p>
+    </footer>
+  </body>
+</html>
